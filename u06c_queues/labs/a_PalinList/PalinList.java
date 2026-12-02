@@ -7,18 +7,32 @@ public class PalinList {
    // Use a queue and stack to determine whether the string
    // represents a palindrome.
    
-   private Queue<String> letterQ; 
-   private Stack<String> otherLQ;
+   //I decided to implement it with just a stack, just felt more natural
 
-   
    public static boolean isPalin(String list) {
-      letterQ = new LinkedList<String>();
-      otherLQ = new Stack<String>();
+      String[] arr = list.split(" ");
+      Stack<String> otherLQ = new Stack<String>();      
+      String forward = "";
+      String backward = "";
+      for(String x : arr)
+      {
+         forward += x;
+         otherLQ.push(x);
 
+      }
+      
+      while(!otherLQ.isEmpty())
+      {
+          backward += otherLQ.pop();
+          
+      }
+      if(backward.equals(forward))
+      {
+          return true;
+      }
+      
       return false;
    }
-   
-   
    
    
    
