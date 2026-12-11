@@ -1,15 +1,10 @@
-//© A+ Computer Science  -  www.apluscompsci.com
+//Â© A+ Computer Science  -  www.apluscompsci.com
 //Name -
 //Date -
-//Class -
-//Lab  -
 
-//ArrayList of ints
-//or
-//array of ints
-
-import java.util.ArrayList;
+import java.util.Iterator;
 import static java.lang.System.*;
+import java.util.ArrayList;
 
 public class IntQueue
 {
@@ -18,36 +13,43 @@ public class IntQueue
 
 	//option 1
 	private int[] rayOfInts;
-	private int numInts;
+	private int numInts = 0;
 
 	//option 2
 	private ArrayList<Integer> listOfInts;
+    private int numInt2;
 
 	public IntQueue()
 	{
+	    listOfInts = new ArrayList<Integer>();
+	    
 	}
 
 	public void add(int item)
 	{
+	    listOfInts.add(item);
 	}
 
 	public int remove()
 	{
-		return 0;
+		return listOfInts.remove(numInts);
+	
+	    
 	}
 
 	public boolean isEmpty()
 	{
-		return false;
+		return listOfInts.size() == 0;
 	}
 
 	public int peek()
 	{
-		return 0;
+		return listOfInts.get(0);
 	}
 
 	public String toString()
 	{
-		return "";
+		return listOfInts + " ";
 	}
 }
+
